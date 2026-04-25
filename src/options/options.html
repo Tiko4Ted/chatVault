@@ -12,7 +12,9 @@
       body {
         margin: 0;
         font: 15px/1.5 system-ui, sans-serif;
-        background: #0f1115;
+        background:
+          radial-gradient(circle at top, rgba(76, 125, 255, 0.18), transparent 36%),
+          #0f1115;
         color: #f5f7fa;
       }
 
@@ -27,45 +29,161 @@
         margin: 0 0 8px;
       }
 
-      p {
+      .intro {
         color: #b8c0cc;
         max-width: 72ch;
+        margin: 0;
       }
 
       section {
         margin-top: 24px;
         border: 1px solid rgba(255, 255, 255, 0.12);
-        border-radius: 16px;
-        padding: 20px;
-        background: #171a21;
+        border-radius: 18px;
+        padding: 24px;
+        background: rgba(23, 26, 33, 0.96);
       }
 
       h2 {
         margin: 0 0 8px;
-        font-size: 20px;
+        font-size: 22px;
+      }
+
+      .section-copy {
+        margin: 0;
+        color: #b8c0cc;
+        max-width: 68ch;
+      }
+
+      .status {
+        display: inline-flex;
+        margin-top: 14px;
+        border-radius: 999px;
+        padding: 6px 10px;
+        background: rgba(255, 255, 255, 0.08);
+        color: #d7deea;
+        font-size: 13px;
+        font-weight: 600;
+      }
+
+      .status[data-state="configured"] {
+        background: rgba(54, 179, 126, 0.18);
+        color: #c8f7d5;
+      }
+
+      form {
+        margin-top: 18px;
+        display: grid;
+        gap: 16px;
+        max-width: 420px;
+      }
+
+      label {
+        display: block;
+        margin-bottom: 8px;
+        color: #e6ebf4;
+        font-weight: 600;
+      }
+
+      input {
+        width: 100%;
+        box-sizing: border-box;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 12px;
+        padding: 12px 14px;
+        background: rgba(255, 255, 255, 0.06);
+        color: #f5f7fa;
+        font: inherit;
+      }
+
+      input:focus {
+        outline: none;
+        border-color: rgba(76, 125, 255, 0.75);
+        box-shadow: 0 0 0 3px rgba(76, 125, 255, 0.18);
+      }
+
+      button {
+        border: 0;
+        border-radius: 12px;
+        padding: 12px 14px;
+        background: linear-gradient(135deg, #4c7dff, #6750a4);
+        color: #ffffff;
+        font: inherit;
+        font-weight: 700;
+        cursor: pointer;
+      }
+
+      button:disabled {
+        opacity: 0.65;
+        cursor: not-allowed;
+      }
+
+      .banner {
+        margin-top: 16px;
+        border-radius: 14px;
+        padding: 12px 14px;
+        background: rgba(255, 255, 255, 0.06);
+        color: #d8e0ee;
+        min-height: 22px;
+      }
+
+      .banner[data-variant="success"] {
+        background: rgba(54, 179, 126, 0.18);
+        color: #c8f7d5;
+      }
+
+      .banner[data-variant="error"] {
+        background: rgba(255, 107, 107, 0.14);
+        color: #ffc9c9;
       }
 
       ul {
-        margin: 12px 0 0;
+        margin: 16px 0 0;
         padding-left: 18px;
+        color: #c6cfdd;
       }
     </style>
   </head>
   <body>
     <main>
       <h1>AI Chat Vault Settings</h1>
-      <p>
-        This is the options page scaffold. Password setup, auto-lock configuration, locked chat management,
-        and backup tools will be added in later steps.
+      <p class="intro">
+        Create a local vault password before locking chats. The raw password is never stored. Only a salt and
+        derived password hash are saved in extension storage.
       </p>
 
       <section>
-        <h2>Planned MVP Settings</h2>
+        <h2>Vault Password</h2>
+        <p class="section-copy">
+          This password is required to unlock protected chats in this browser. Use something memorable because
+          recovery flow is not implemented yet.
+        </p>
+        <div id="passwordStatus" class="status" data-state="missing">No vault password configured</div>
+
+        <form id="passwordForm">
+          <div>
+            <label for="passwordInput">Vault password</label>
+            <input id="passwordInput" type="password" autocomplete="new-password" />
+          </div>
+
+          <div>
+            <label for="confirmPasswordInput">Confirm password</label>
+            <input id="confirmPasswordInput" type="password" autocomplete="new-password" />
+          </div>
+
+          <button id="savePasswordButton" type="submit">Save Vault Password</button>
+        </form>
+
+        <div id="messageBanner" class="banner" data-variant="muted">
+          Set a password here, then return to the popup and lock chats normally.
+        </div>
+      </section>
+
+      <section>
+        <h2>Next Settings</h2>
         <ul>
-          <li>Change vault password</li>
-          <li>Set auto-lock timeout</li>
-          <li>Review locked chats</li>
-          <li>Remove locked chats</li>
+          <li>Change password with current-password verification</li>
+          <li>Configure auto-lock timeout</li>
+          <li>Review and remove locked chats</li>
           <li>Export and import local backups</li>
         </ul>
       </section>
@@ -74,4 +192,3 @@
     <script type="module" src="./index.js"></script>
   </body>
 </html>
-

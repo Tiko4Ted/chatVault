@@ -12,6 +12,7 @@ The extension stores locked chat metadata locally and blocks selected chats behi
 
 ## What It Does
 
+- Lets you create a local vault password from the extension settings page
 - Detects the current platform and current chat from the page URL
 - Lets you lock only the chats you choose
 - Blocks locked chats with a full-page overlay
@@ -37,6 +38,7 @@ Implemented:
 
 - Manifest V3 extension structure
 - TypeScript build setup
+- vault password setup UI
 - platform detection
 - chat ID extraction
 - local storage service
@@ -47,12 +49,9 @@ Implemented:
 
 Not finished yet:
 
-- real password setup UI in the options page
 - password change flow
 - auto-lock timeout
 - backup import/export
-
-Because password setup UI is not finished yet, you currently need to seed a test password manually to try the extension.
 
 ## Local Development
 
@@ -88,67 +87,13 @@ When you change the code:
 2. Go back to `chrome://extensions`
 3. Click reload on the extension card
 
-## Temporary Password Setup For Testing
+## First-Time Setup
 
-Until the options UI is implemented, seed a test password from the extension service worker console.
-
-1. Open `chrome://extensions`
-2. Find `AI Chat Vault`
-3. Open the `service worker` console
-4. Paste:
-
-```js
-(async () => {
-  const password = "vault-test-123";
-  const encoder = new TextEncoder();
-
-  const saltBytes = crypto.getRandomValues(new Uint8Array(16));
-  const salt = btoa(String.fromCharCode(...saltBytes));
-
-  const keyMaterial = await crypto.subtle.importKey(
-    "raw",
-    encoder.encode(password),
-    "PBKDF2",
-    false,
-    ["deriveBits"]
-  );
-
-  const derivedBits = await crypto.subtle.deriveBits(
-    {
-      name: "PBKDF2",
-      salt: saltBytes.buffer,
-      iterations: 100000,
-      hash: "SHA-256"
-    },
-    keyMaterial,
-    256
-  );
-
-  const hash = btoa(String.fromCharCode(...new Uint8Array(derivedBits)));
-
-  await chrome.storage.local.set({
-    vaultSettings: {
-      passwordHash: hash,
-      salt,
-      autoLockMinutes: 5
-    },
-    vaultSession: {
-      isUnlocked: false,
-      unlockedAt: null,
-      lastActivityAt: null
-    },
-    lockedChats: []
-  });
-
-  console.log("Seeded password:", password);
-})();
-```
-
-Test password:
-
-```text
-vault-test-123
-```
+1. Load the unpacked extension from `dist`
+2. Open the extension popup
+3. Click `Settings`
+4. Create and confirm your vault password
+5. Return to a supported chat and use `Lock This Chat`
 
 ## How To Use
 
@@ -163,6 +108,17 @@ Current behavior:
 - locking a chat also locks the vault session immediately
 - the next refresh of that locked chat should show the password overlay
 - other chats should remain unlocked unless they were explicitly locked
+
+## Manual Test Flow
+
+1. Open the options page and create a password
+2. Open Chat A on ChatGPT, Claude, or Gemini
+3. Lock Chat A from the popup
+4. Refresh Chat A and confirm the password overlay appears
+5. Unlock Chat A with your password
+6. Open Chat B on the same platform
+7. Confirm Chat B is still unlocked
+8. Return to Chat A and confirm it remains protected when the session is locked
 
 ## Project Structure
 
@@ -208,4 +164,3 @@ It does not intentionally store:
 - AI responses
 - attachments
 - full conversation history
-
