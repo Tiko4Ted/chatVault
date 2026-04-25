@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Chat Vault</title>
+    <style>
+      :root {
+        color-scheme: dark;
+      }
+
+      body {
+        margin: 0;
+        font: 14px/1.45 system-ui, sans-serif;
+        background:
+          radial-gradient(circle at top, rgba(76, 125, 255, 0.18), transparent 40%),
+          #0d111a;
+        color: #f5f7fb;
+      }
+
+      main {
+        width: 360px;
+        padding: 16px;
+        box-sizing: border-box;
+      }
+
+      h1 {
+        margin: 0;
+        font-size: 18px;
+      }
+
+      .subtitle {
+        margin: 6px 0 0;
+        color: #aab8d0;
+        font-size: 13px;
+      }
+
+      .panel {
+        margin-top: 14px;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 16px;
+        padding: 14px;
+        background: rgba(17, 22, 34, 0.96);
+      }
+
+      .grid {
+        display: grid;
+        gap: 10px;
+      }
+
+      .row {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 12px;
+      }
+
+      .label {
+        color: #93a4c2;
+      }
+
+      .value {
+        text-align: right;
+        font-weight: 600;
+        word-break: break-word;
+      }
+
+      .value[data-state="locked"] {
+        color: #ffb7b7;
+      }
+
+      .value[data-state="unlocked"] {
+        color: #b8f0c4;
+      }
+
+      .banner {
+        margin-top: 14px;
+        border-radius: 12px;
+        padding: 10px 12px;
+        background: rgba(76, 125, 255, 0.12);
+        color: #d7e4ff;
+        min-height: 20px;
+      }
+
+      .banner[data-variant="error"] {
+        background: rgba(255, 107, 107, 0.12);
+        color: #ffc7c7;
+      }
+
+      .banner[data-variant="success"] {
+        background: rgba(54, 179, 126, 0.16);
+        color: #c8f7d5;
+      }
+
+      .banner[data-variant="muted"] {
+        background: rgba(255, 255, 255, 0.06);
+        color: #b7c3d7;
+      }
+
+      form {
+        margin-top: 14px;
+      }
+
+      label {
+        display: block;
+        margin-bottom: 8px;
+        color: #d7dfec;
+        font-size: 13px;
+      }
+
+      input {
+        width: 100%;
+        box-sizing: border-box;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 12px;
+        padding: 11px 12px;
+        background: rgba(255, 255, 255, 0.06);
+        color: #f5f7fb;
+        font: inherit;
+      }
+
+      input:focus {
+        outline: none;
+        border-color: rgba(76, 125, 255, 0.8);
+        box-shadow: 0 0 0 3px rgba(76, 125, 255, 0.16);
+      }
+
+      input:disabled {
+        opacity: 0.65;
+      }
+
+      .actions {
+        display: grid;
+        gap: 8px;
+        margin-top: 14px;
+      }
+
+      button,
+      a {
+        width: 100%;
+        box-sizing: border-box;
+        border: 0;
+        border-radius: 12px;
+        padding: 11px 12px;
+        font: inherit;
+      }
+
+      button {
+        background: linear-gradient(135deg, #4c7dff, #6750a4);
+        color: #ffffff;
+        cursor: pointer;
+        font-weight: 600;
+      }
+
+      button.secondary {
+        background: #233048;
+      }
+
+      button.ghost {
+        background: #1a2233;
+      }
+
+      button:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+      }
+
+      a {
+        display: inline-block;
+        text-align: center;
+        text-decoration: none;
+        color: #f5f7fb;
+        background: #182131;
+      }
+
+      .hidden {
+        display: none;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>AI Chat Vault</h1>
+      <p class="subtitle">Lock specific chats on ChatGPT, Claude, and Gemini.</p>
+
+      <section class="panel">
+        <div class="grid">
+          <div class="row">
+            <span class="label">Platform</span>
+            <strong class="value" id="platformValue">Detecting</strong>
+          </div>
+          <div class="row">
+            <span class="label">Chat</span>
+            <strong class="value" id="chatValue">Checking</strong>
+          </div>
+          <div class="row">
+            <span class="label">Chat status</span>
+            <strong class="value" id="chatStatusValue">Loading</strong>
+          </div>
+          <div class="row">
+            <span class="label">Vault session</span>
+            <strong class="value" id="sessionStatusValue">Loading</strong>
+          </div>
+        </div>
+      </section>
+
+      <div id="messageBanner" class="banner" data-variant="muted">Loading popup state...</div>
+
+      <form id="unlockForm" class="panel">
+        <label for="passwordInput">Vault password</label>
+        <input
+          id="passwordInput"
+          name="password"
+          type="password"
+          autocomplete="current-password"
+          placeholder="Enter password to unlock session"
+        />
+      </form>
+
+      <div class="actions">
+        <button id="lockChatButton" type="button">Lock This Chat</button>
+        <button id="unlockSessionButton" type="button" class="secondary">Unlock Session</button>
+        <button id="lockNowButton" type="button" class="ghost">Lock Now</button>
+        <a href="#" id="settingsLink">Settings</a>
+      </div>
+    </main>
+
+    <script type="module" src="./index.js"></script>
+  </body>
+</html>

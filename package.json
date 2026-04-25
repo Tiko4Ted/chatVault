@@ -1,0 +1,17 @@
+{
+  "name": "ai-chat-vault-extension",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Manifest V3 TypeScript browser extension skeleton for AI Chat Vault.",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/chrome": "^0.0.299",
+    "esbuild": "^0.25.3",
+    "typescript": "^5.8.3"
+  }
+}
+

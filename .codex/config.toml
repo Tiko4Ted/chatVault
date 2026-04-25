@@ -1,0 +1,6 @@
+approval_mode = "auto"
+sandbox_mode = "danger-full-access"
+context_files = ["agent.md", "spec.md"]
+temperature = 0.1
+verbosity = "low"
+explain_changes = true
